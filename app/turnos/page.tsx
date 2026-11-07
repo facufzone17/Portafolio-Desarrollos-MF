@@ -14,7 +14,7 @@ import { VidaDeUnTurno } from "@/components/turnos/VidaDeUnTurno";
 import { Destacado, Precio } from "@/components/turnos/piezas";
 import { Preguntas } from "@/components/turnos/Preguntas";
 import { TextoDeslizante } from "@/components/ui/TextoDeslizante";
-import { ADICIONAL_WHATSAPP, DESCUENTO, DESDE, PROFESIONALES, incluyeMensual, planes, pesos } from "@/lib/planes";
+import { ADICIONAL_WHATSAPP, DEMO_TURNOS, DESCUENTO, DESDE, PROFESIONALES, incluyeMensual, planes, pesos } from "@/lib/planes";
 import { preguntasLanding } from "@/lib/preguntasTurnos";
 
 /*
@@ -191,15 +191,30 @@ function Planes() {
               >
                 <TextoDeslizante>{`Quiero ${p.nombre}`}</TextoDeslizante>
               </IrA>
-              <Link
-                href={`/turnos/${p.id}`}
-                data-boton="linea"
-                data-analytics={`turnos-demo-${p.id}`}
-                className="group min-h-[52px] w-full text-base"
-              >
-                <Play className="size-4 shrink-0" aria-hidden />
-                <TextoDeslizante>Ver la demo</TextoDeslizante>
-              </Link>
+              {/* Agenda es el link de reservas en si: su "demo" es el software real. */}
+              {p.id === "agenda" ? (
+                <a
+                  href={DEMO_TURNOS}
+                  target="_blank"
+                  rel="noopener"
+                  data-boton="linea"
+                  data-analytics={`turnos-demo-${p.id}`}
+                  className="group min-h-[52px] w-full text-base"
+                >
+                  <Play className="size-4 shrink-0" aria-hidden />
+                  <TextoDeslizante>Ver la demo</TextoDeslizante>
+                </a>
+              ) : (
+                <Link
+                  href={`/turnos/${p.id}`}
+                  data-boton="linea"
+                  data-analytics={`turnos-demo-${p.id}`}
+                  className="group min-h-[52px] w-full text-base"
+                >
+                  <Play className="size-4 shrink-0" aria-hidden />
+                  <TextoDeslizante>Ver la demo</TextoDeslizante>
+                </Link>
+              )}
             </div>
           </Revelar>
         ))}

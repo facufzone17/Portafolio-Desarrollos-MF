@@ -6,7 +6,6 @@ import { site } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const paginasFijas: MetadataRoute.Sitemap = [
     { url: site.url, changeFrequency: "monthly", priority: 1 },
-    { url: `${site.url}/turnos`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.url}/terminos`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${site.url}/privacidad`, changeFrequency: "yearly", priority: 0.3 },
   ];
@@ -17,7 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const paginasPlanes: MetadataRoute.Sitemap = planes.map((p) => ({
+  // /turnos y /turnos/agenda redirigen a turnos.trevoo.com.ar: no van en el sitemap.
+  const paginasPlanes: MetadataRoute.Sitemap = planes.filter((p) => p.id !== "agenda").map((p) => ({
     url: `${site.url}/turnos/${p.id}`,
     changeFrequency: "monthly",
     priority: 0.8,

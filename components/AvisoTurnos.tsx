@@ -1,11 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CalendarCheck, X } from "lucide-react";
 
+/** El producto. El UTM deja medir cuanta gente llega desde la home de la agencia. */
+const TURNOS_URL = "https://turnos.trevoo.com.ar/?utm_source=trevoo.com.ar&utm_medium=aviso-home&utm_campaign=aviso-turnos";
+
 /**
- * Aviso de la home que lleva a /turnos (pedido de Facundo, 22/10/2026): una
+ * Aviso de la home que lleva a Trevoo Turnos (pedido de Facundo, 22/10/2026;
+ * desde 15/11/2026 lleva a turnos.trevoo.com.ar y no a una portada propia): una
  * notificacion chica abajo a la derecha que pregunta si el negocio trabaja con
  * turnos.
  *
@@ -75,7 +78,7 @@ export function AvisoTurnos() {
 
   return (
     <aside
-      aria-label="Planes para negocios con turnos"
+      aria-label="Turnos online para negocios con turnos"
       data-aviso-turnos
       data-visible={visible ? "" : undefined}
       // Fuera de pantalla no se puede enfocar ni anunciar.
@@ -106,14 +109,14 @@ export function AvisoTurnos() {
           </div>
         </div>
 
-        <Link
-          href="/turnos"
+        <a
+          href={TURNOS_URL}
           data-boton="claro"
           data-analytics="aviso-turnos"
           className="mt-4 w-full"
         >
-          Ver planes y precios
-        </Link>
+          Conocer Trevoo Turnos
+        </a>
       </div>
     </aside>
   );

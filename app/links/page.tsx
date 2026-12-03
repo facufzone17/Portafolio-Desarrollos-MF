@@ -102,8 +102,16 @@ export default function Links() {
         <Link href="/" aria-label={`${site.name}, ir al inicio`} className="text-2xl text-text">
           <Logo />
         </Link>
-        <p className="mt-4 max-w-[32ch] text-[15px] leading-relaxed text-text-muted">
-          Software para negocios: elegí qué estás buscando.
+        {/*
+          La consigna de la pagina, en UN renglon siempre: `nowrap` y un tamaño
+          que escala con el ancho. A 7,2vw entra en un celular de 320px (el mas
+          angosto que se usa) y llega a 40px en escritorio.
+        */}
+        <h1 className="mt-8 whitespace-nowrap text-[clamp(1.375rem,7.2vw,2.5rem)] text-text">
+          Elegí qué estás buscando
+        </h1>
+        <p className="mt-3 text-[15px] leading-relaxed text-text-muted">
+          Software para negocios
         </p>
       </header>
 

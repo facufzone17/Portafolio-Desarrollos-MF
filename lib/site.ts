@@ -25,10 +25,9 @@ export const site = {
    * (§9.1). Con el usuario puesto, el bloque aparece solo en el contacto y en
    * el pie.
    *
-   * Son TRES guiones bajos al final, no dos ni cuatro. Es facil equivocarse
-   * copiandolo a mano.
+   * 03/12/2026: la cuenta paso de @trevoo___ a @trevoo.ar.
    */
-  instagram: "trevoo___" as string | null,
+  instagram: "trevoo.ar" as string | null,
 
   url: "https://trevoo.com.ar",
 } as const;
@@ -63,6 +62,17 @@ export const mensajes = {
    *
    * Es una semilla, no un texto fijo: el visitante la puede editar o borrar.
    */
+  /**
+   * El boton de WhatsApp de /links, la pagina del link en la bio.
+   *
+   * No pide un producto ("quiero una web"): pide que miremos su negocio, que
+   * es como arranca de verdad el trabajo. Termina en "Mi negocio es: " a
+   * proposito: WhatsApp deja el cursor al final, asi que la persona completa
+   * el rubro y la charla arranca con un dato en vez de con un "hola".
+   */
+  desdeBio:
+    "¡Hola! Vengo del Instagram de Trevoo. Me gustaría que vean mi negocio y me cuenten qué podrían hacer y si les parece que me conviene.\n\nMi negocio es: ",
+
   desdeProyecto: (proyecto: string) =>
     `Vi la demo de ${proyecto} y quiero algo así para mi negocio.`,
 } as const;

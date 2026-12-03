@@ -415,7 +415,7 @@ try {
   checar(
     "el bloque de Instagram lleva a la cuenta, en pestaña nueva y con rel seguro",
     insta.cantidad === 1 &&
-      insta.href === "https://instagram.com/trevoo___" &&
+      insta.href === "https://instagram.com/trevoo.ar" &&
       insta.target === "_blank" &&
       /noopener/.test(insta.rel || ""),
     JSON.stringify(insta),

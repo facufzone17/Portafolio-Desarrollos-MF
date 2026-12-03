@@ -655,6 +655,20 @@ html.preloader-corriendo [data-hero-entra] {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   }
 
+  /*
+   * El verde de WhatsApp, solo para el boton que abre WhatsApp en /links.
+   * Texto casi negro y no blanco: blanco sobre #25d366 da 2:1 y no se lee;
+   * este da 11:1.
+   */
+  [data-boton="whatsapp"] {
+    background-color: #25d366;
+    color: #04150b;
+  }
+
+  [data-boton="whatsapp"]:hover {
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.25);
+  }
+
   /* Sobre el negro del sitio, cuando el blanco macizo seria demasiado. */
   [data-boton="linea"] {
     border: 1px solid var(--color-line-alto);

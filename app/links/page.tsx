@@ -110,9 +110,6 @@ export default function Links() {
         <h1 className="mt-8 whitespace-nowrap text-[clamp(1.375rem,7.2vw,2.5rem)] text-text">
           Elegí qué estás buscando
         </h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-text-muted">
-          Software para negocios
-        </p>
       </header>
 
       <ul className="mt-8 flex flex-col gap-4 lg:mt-12 lg:grid lg:grid-cols-3 lg:gap-5">

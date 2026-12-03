@@ -421,21 +421,34 @@ html:not(.js) [data-revelar] {
   /* Alto de la palabra. Todo lo demas se mide contra esto. */
   --pre-h: clamp(52px, 12vmin, 112px);
 
-  --pre-dx: 0px;
-  --pre-revoo-op: 1;
-  --pre-revoo-x: 0px;
   --pre-giro: 0deg;
+  --pre-pieza-blur: 0px;
+  --pre-pieza-op: 1;
+  --pre-halo: 0;
+  --pre-halo-s: 0.7;
   --pre-pieza-x: 0px;
   --pre-pieza-y: 0px;
   --pre-escala: 1;
   --pre-t-op: 1;
   --pre-t-blur: 0px;
+  --pre-t-s: 1;
+  --pre-anillo-op: 0;
+  --pre-anillo-blur: 0px;
+  --pre-anillo-s: 0.7;
+  --pre-arco: 0.94;
   --pre-iso-op: 0;
   --pre-iso-blur: 14px;
   --pre-fondo: 1;
-  --pre-cursor-op: 0;
 
-  opacity: var(--pre-fondo);
+  /*
+   * Se va el FONDO, no el overlay entero: la pieza sigue a pleno mientras el
+   * sitio aparece detras. Pisa el `bg-bg` de la clase del componente.
+   */
+  background-color: color-mix(
+    in srgb,
+    var(--color-bg) calc(var(--pre-fondo) * 100%),
+    transparent
+  );
 
   /*
    * Ultimo recurso, por si el JS quedo congelado en el parseo mismo (ni este
@@ -469,7 +482,6 @@ html:not(.js) [data-preloader] {
   position: relative;
   height: var(--pre-h);
   width: calc(var(--pre-h) * 6.72);
-  transform: translate3d(var(--pre-dx), 0, 0);
 }
 
 [data-pre-letra] {
@@ -477,41 +489,54 @@ html:not(.js) [data-preloader] {
   top: 0;
   height: 100%;
   /*
-   * La maquina de escribir. Cada letra entra barrida de izquierda a derecha,
-   * no fundida: el barrido es lo que se lee como tipeo. El escalonado lo hace
-   * el propio `transition-delay` de cada letra (--pre-retardo), no el reloj de
-   * JavaScript — son seis transiciones que el navegador ya sabe repartir.
+   * La mascara de la escritura: cada letra sube desde abajo de su propia caja.
+   * El recorte va solo de arriba y abajo; a los costados sobra lugar para el
+   * blur del plegado.
    */
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 150ms linear var(--pre-retardo);
+  clip-path: inset(0 -40% 0 -40%);
 }
 
-[data-preloader][data-escrito] [data-pre-letra] {
-  clip-path: inset(0 0 0 0);
+[data-pre-letra] > svg {
+  display: block;
+  transform: translate3d(0, 125%, 0);
+  transition: transform 560ms var(--ease-out-soft) var(--pre-retardo);
 }
 
-/* REVOO se va como grupo: la T se queda. */
+/*
+ * El blur de la subida va solo en REVOO: la T ya usa `filter` para el cruce
+ * (--pre-t-blur) y esta regla se lo pisaria.
+ */
+[data-pre-revoo] [data-pre-letra] > svg {
+  filter: blur(6px);
+  transition:
+    transform 560ms var(--ease-out-soft) var(--pre-retardo),
+    filter 460ms var(--ease-suave) var(--pre-retardo);
+}
+
+[data-preloader][data-escrito] [data-pre-letra] > svg {
+  transform: none;
+}
+
+[data-preloader][data-escrito] [data-pre-revoo] [data-pre-letra] > svg {
+  filter: blur(0);
+}
+
+/* El plegado de REVOO dentro de la T: lo escribe el reloj, letra por letra. */
+[data-pre-pliega] {
+  --pre-x: 0px;
+  --pre-op: 1;
+  --pre-s: 1;
+  --pre-blur: 0px;
+
+  opacity: var(--pre-op);
+  filter: blur(var(--pre-blur));
+  transform: translate3d(var(--pre-x), 0, 0) scale(var(--pre-s));
+}
+
+/* REVOO como grupo: solo es el contenedor de las cinco letras. */
 [data-pre-revoo] {
   position: absolute;
   inset: 0;
-  opacity: var(--pre-revoo-op);
-  transform: translate3d(var(--pre-revoo-x), 0, 0);
-}
-
-/* Cursor: aparece al terminar de escribir, parpadea y se va. */
-[data-pre-cursor] {
-  position: absolute;
-  top: 4%;
-  height: 92%;
-  width: 3px;
-  background: currentColor;
-  opacity: var(--pre-cursor-op);
-  animation: pre-parpadeo 420ms steps(1, end) infinite;
-}
-
-@keyframes pre-parpadeo {
-  0%, 49% { visibility: visible; }
-  50%, 100% { visibility: hidden; }
 }
 
 /*
@@ -527,10 +552,35 @@ html:not(.js) [data-preloader] {
   height: 100%;
   display: grid;
   place-items: center;
+  opacity: var(--pre-pieza-op);
+  filter: blur(var(--pre-pieza-blur));
   transform:
     translate3d(var(--pre-pieza-x), var(--pre-pieza-y), 0)
     rotate(var(--pre-giro))
     scale(var(--pre-escala));
+}
+
+/* Una vez que gira, la T no necesita mascara: que su blur del cruce no se
+   recorte contra la caja. */
+[data-preloader][data-girando] [data-pre-pieza] [data-pre-letra] {
+  clip-path: none;
+}
+
+/* El destello azul detras del cruce T -> isotipo. Radial, asi que el giro no
+   se le nota. */
+[data-pre-halo] {
+  position: absolute;
+  width: calc(var(--pre-h) * 3.4);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-azul) 42%, transparent) 0%,
+    color-mix(in srgb, var(--color-azul-hondo) 22%, transparent) 38%,
+    transparent 68%
+  );
+  opacity: var(--pre-halo);
+  transform: scale(var(--pre-halo-s));
 }
 
 [data-pre-t] {
@@ -539,6 +589,28 @@ html:not(.js) [data-preloader] {
   width: auto;
   opacity: var(--pre-t-op);
   filter: blur(var(--pre-t-blur));
+  scale: var(--pre-t-s);
+}
+
+/*
+ * El anillo: un circulo cuyo trazo crece de un arco corto a la vuelta
+ * completa (pathLength=1, asi el dashoffset va de 0,94 a 0). Lo hace girar la
+ * pieza; el arco en si no rota, solo se alarga.
+ */
+[data-pre-anillo] {
+  position: absolute;
+  height: calc(var(--pre-h) * 1.4);
+  width: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+  opacity: var(--pre-anillo-op);
+  filter: blur(var(--pre-anillo-blur));
+  scale: var(--pre-anillo-s);
+}
+
+[data-pre-anillo] circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--pre-arco);
 }
 
 [data-pre-iso] {

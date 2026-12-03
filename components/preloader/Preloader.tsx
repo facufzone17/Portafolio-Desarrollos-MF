@@ -9,11 +9,17 @@ import { lenisActual } from "@/lib/useLenis";
 /**
  * Pantalla de carga de Trevoo.
  *
- * Sobre negro se escribe TREVOO letra por letra; el conjunto se corre a la
- * izquierda, REVOO se desvanece mientras la T empieza a girar sobre su eje; a
- * maxima velocidad la T se transforma en el isotipo; el giro frena, la pieza
- * se asienta con un rebote corto y despues se achica y viaja hasta calzar
- * exactamente encima del logo del header. Recien ahi el negro se va.
+ * Sobre negro sube TREVOO letra por letra, cada una desde abajo de su propia
+ * mascara; REVOO se pliega dentro de la T mientras la T viaja al centro y
+ * empieza a girar; apenas gira, la T se deshace en un anillo que se va
+ * cerrando con cada vuelta; cerrado, el anillo se abre en el isotipo con un
+ * destello azul; el giro frena y, sin quedarse quieta, la pieza vuela en curva
+ * hasta calzar encima del logo del header mientras el negro se disuelve.
+ *
+ * Version del 03/12/2026: ~2,5s en vez de 3,6s. Lo que la hace mas fluida no
+ * es acelerar todo sino SOLAPAR las fases: ninguna espera a que la anterior
+ * termine (las letras se pliegan mientras la T arranca, el viaje sale con el
+ * rebote todavia vivo, el fondo se va con la pieza en el aire).
  *
  * Cinco decisiones que explican como esta armado:
  *
@@ -58,22 +64,24 @@ declare global {
 }
 
 /* --- La linea de tiempo, en milisegundos --- */
-/** Fin de la escritura (la ultima letra cierra en ~800ms; el resto es aire). */
-const ESCRITURA = 900;
-/** El conjunto termina de correrse a la izquierda. */
-const DESPLAZAMIENTO = 1200;
-/** Empieza el giro y la salida de REVOO. */
-const GIRO_INICIO = 1200;
-/** Arranca el cruce T -> isotipo, con el giro en su punto mas rapido. */
-const MORPH = 1900;
+/** Retardo entre letra y letra al escribir. */
+const RETARDO_LETRA = 70;
+/** Empieza a plegarse REVOO y la T arranca hacia el centro y a girar. */
+const GIRO_INICIO = 640;
+/** La T llega al centro de la pantalla. */
+const CENTRO = 1120;
+/** Arranca el cruce T -> isotipo, con el giro cerca de su pico. */
+const MORPH = 1060;
 /** El giro se detiene. */
-const GIRO_FIN = 2600;
-/** Fin del rebote de asentamiento. */
-const ASENTADO = 2900;
+const GIRO_FIN = 1700;
+/** Arranca el viaje a la esquina (con el rebote todavia en curso). */
+const VIAJE_INICIO = 1760;
 /** La pieza termino de viajar a la esquina. */
-const VIAJE = 3400;
-/** Fin del fundido del overlay. */
-const TOTAL = 3600;
+const VIAJE = 2330;
+/** El fondo empieza a disolverse, con la pieza todavia en el aire. */
+const FONDO_INICIO = 1980;
+/** Fin: la pieza ya se cruzo con el logo real del header. */
+const TOTAL = 2520;
 
 /**
  * Red de seguridad, en milisegundos.
@@ -88,25 +96,19 @@ const TOTAL = 3600;
  * el contenido. El efecto de abajo tambien se rinde si arranca pasado este
  * plazo: a esa altura el momento de la entrada ya paso.
  *
- * Con una carga sana nunca se alcanza —la entrada termina a los TOTAL (3,6s)—
+ * Con una carga sana nunca se alcanza —la entrada termina a los TOTAL (2,5s)—
  * y deja aire para hidratar en un telefono lento sin cortar la animacion.
  */
 const FAILSAFE = 5000;
 
-/** Retardo entre letra y letra de la maquina de escribir. */
-const RETARDO_LETRA = 130;
-
 /**
  * Vueltas entre que arranca el giro y que frena.
  *
- * Con 5 el pico de velocidad queda en 6,7 vueltas por segundo: suficiente para
- * que la forma no se lea durante el cruce (que es lo que hace creible la
- * transformacion) y no tanto como para que quede un borron.
+ * Con 3 en 1,06s el pico queda en ~5,3 vueltas por segundo: la forma no se lee
+ * durante el cruce (lo que hace creible la transformacion) y el giro no llega
+ * a ser un borron.
  */
-const VUELTAS = 5;
-
-/** Cuanto se corre el conjunto a la izquierda, en anchos de palabra. */
-const CORRIMIENTO = 0.06;
+const VUELTAS = 3;
 
 const recortar = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -116,6 +118,8 @@ const tramo = (t: number, desde: number, hasta: number) =>
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
+const easeIn = (t: number) => t * t * t;
+
 const easeInOut = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
@@ -123,14 +127,17 @@ const easeInOut = (t: number) =>
  * smootherstep: velocidad 0 en los dos extremos y maxima en el medio.
  *
  * Es exactamente el giro que se pidio —acelera al arrancar, frena al final— en
- * una sola funcion, sin partirlo en dos tramos que despues no empalman.
+ * una sola curva, sin partirlo en dos tramos que despues no empalman.
  */
 const suavisimo = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
+
+/** La derivada de `suavisimo`, normalizada a 1 en su pico (t = 0,5). */
+const velocidadGiro = (t: number) => (30 * t * t * (1 - t) * (1 - t)) / 1.875;
 
 /**
  * Rebote de asentamiento. Sobrepasa apenas y vuelve: es el "encastre".
  *
- * Va sobre el 10% que la pieza crecio durante el cruce, asi que el sobrepaso
+ * Va sobre el 12% que la pieza crecio durante el cruce, asi que el sobrepaso
  * efectivo ronda el 1% del tamaño. Sutil, que es lo que se pidio.
  */
 const elastico = (t: number) =>
@@ -221,7 +228,13 @@ export function Preloader() {
     let destino: { dx: number; dy: number; escala: number } | null = null;
     let logoRevelado = false;
 
-    function medirDestino() {
+    /**
+     * El viaje arranca con el rebote todavia vivo, asi que la caja medida trae
+     * la escala de ese cuadro: se divide por ella para que `escala` sea contra
+     * el tamaño base. El centro no cambia con la escala (el origen es el
+     * centro), y el giro ya termino en vueltas enteras: la caja es la real.
+     */
+    function medirDestino(escalaActual: number) {
       const marca = document.querySelector("[data-logo-isotipo]");
       const desde = iso!.getBoundingClientRect();
       if (!marca || !desde.height) return null;
@@ -230,7 +243,7 @@ export function Preloader() {
       return {
         dx: hasta.left + hasta.width / 2 - (desde.left + desde.width / 2),
         dy: hasta.top + hasta.height / 2 - (desde.top + desde.height / 2),
-        escala: hasta.height / desde.height,
+        escala: hasta.height / (desde.height / escalaActual),
       };
     }
 
@@ -245,56 +258,91 @@ export function Preloader() {
       const poner = (clave: string, valor: number, unidad = "") =>
         estilo.setProperty(`--pre-${clave}`, valor.toFixed(4) + unidad);
 
-      // Cursor: aparece con la ultima letra y se va antes del desplazamiento.
-      poner("cursor-op", t >= 780 && t < ESCRITURA ? 1 : 0);
+      if (t >= GIRO_INICIO && !("girando" in raiz!.dataset)) {
+        raiz!.dataset.girando = "";
+      }
 
-      // Fase 2: el conjunto se corre a la izquierda.
-      const corrido =
-        -CORRIMIENTO * ancho * easeOut(tramo(t, ESCRITURA, DESPLAZAMIENTO));
-      poner("dx", corrido, "px");
-
-      // Fase 3: REVOO se va y la T se corre al centro de la pantalla.
-      const salida = easeOut(tramo(t, GIRO_INICIO, GIRO_INICIO + 560));
-      poner("revoo-op", 1 - salida);
-      poner("revoo-x", -0.22 * ancho * salida, "px");
-
-      // El centro de la pantalla, medido dentro del lienzo: la mitad del lienzo
-      // menos lo que el lienzo ya se corrio, menos donde esta la T.
+      // La T viaja al centro de la pantalla mientras arranca el giro.
       const aCentro =
-        (0.5 * ancho - corrido - centroLetra(0) * ancho) *
-        easeInOut(tramo(t, GIRO_INICIO + 50, MORPH));
+        (0.5 - centroLetra(0)) * ancho * easeInOut(tramo(t, GIRO_INICIO, CENTRO));
 
-      // Fases 3 y 4: el giro, de arranque a frenada, en una sola curva.
+      // REVOO se pliega dentro de la T, la mas cercana primero: cada letra
+      // corre hacia donde esta la T en ese cuadro, se achica y se desenfoca.
+      for (let i = 1; i <= 5; i++) {
+        const desde = GIRO_INICIO - 40 + (i - 1) * 45;
+        const p = tramo(t, desde, desde + 380);
+        const x = easeIn(p) * 0.35 + easeInOut(p) * 0.65;
+        poner(
+          `l${i}-x`,
+          ((centroLetra(0) - centroLetra(i)) * ancho + aCentro) * x,
+          "px",
+        );
+        poner(`l${i}-op`, 1 - easeOut(tramo(t, desde + 60, desde + 380)));
+        poner(`l${i}-s`, 1 - 0.45 * easeIn(p));
+        poner(`l${i}-blur`, 8 * easeIn(p), "px");
+      }
+
+      // El giro, de arranque a frenada en una sola curva. Durante el viaje se
+      // inclina un poco y vuelve: la pieza se ladea al tomar la curva.
+      const giroP = tramo(t, GIRO_INICIO, GIRO_FIN);
+      const viajeP = tramo(t, VIAJE_INICIO, VIAJE);
       poner(
         "giro",
-        VUELTAS * 360 * suavisimo(tramo(t, GIRO_INICIO, GIRO_FIN)),
+        VUELTAS * 360 * suavisimo(giroP) - 10 * Math.sin(Math.PI * viajeP),
         "deg",
       );
+      // Desenfoque de movimiento: sigue a la velocidad del giro.
+      poner("pieza-blur", 1.4 * velocidadGiro(giroP), "px");
 
-      // Fase 4: el cruce. La T se va con blur mientras el isotipo lo pierde.
-      const seVa = tramo(t, MORPH, MORPH + 330);
+      // Primer cruce: apenas arranca el giro, la T se deshace en un anillo.
+      // Mientras gira no se lee una T: se ve un circulo que se va armando,
+      // el arco creciendo con cada vuelta hasta cerrarse.
+      const seVa = tramo(t, GIRO_INICIO + 90, GIRO_INICIO + 300);
       poner("t-op", 1 - seVa);
-      poner("t-blur", 12 * seVa, "px");
-      const entra = tramo(t, MORPH + 180, MORPH + 560);
+      poner("t-blur", 10 * seVa, "px");
+      poner("t-s", 1 - 0.35 * easeIn(seVa));
+      const anilloEntra = easeOut(tramo(t, GIRO_INICIO + 110, GIRO_INICIO + 320));
+      const anilloSale = tramo(t, MORPH + 280, MORPH + 520);
+      poner("anillo-op", anilloEntra * (1 - easeIn(anilloSale)));
+      poner("anillo-blur", 10 * easeIn(anilloSale), "px");
+      poner("anillo-s", 0.7 + 0.3 * anilloEntra + 0.25 * easeOut(anilloSale));
+      // El arco: de un trazo corto a la vuelta completa, cerrando justo antes
+      // del segundo cruce.
+      poner(
+        "arco",
+        1 - (0.06 + 0.94 * easeInOut(tramo(t, GIRO_INICIO + 120, MORPH + 320))),
+      );
+
+      // Segundo cruce: el anillo cerrado se abre en el isotipo.
+      const entra = easeOut(tramo(t, MORPH + 280, MORPH + 600));
       poner("iso-op", entra);
       poner("iso-blur", 14 * (1 - entra), "px");
 
-      // Fase 5: crece durante el cruce y se asienta con un rebote corto.
-      const crece = 1 + 0.1 * tramo(t, MORPH, GIRO_FIN);
-      let escala = crece + (1 - crece) * elastico(tramo(t, GIRO_FIN, ASENTADO));
+      // El destello azul: sube con el cruce y se apaga cuando frena.
+      const destello =
+        easeOut(tramo(t, MORPH - 80, MORPH + 300)) *
+        (1 - easeInOut(tramo(t, MORPH + 380, VIAJE_INICIO + 120)));
+      poner("halo", destello);
+      poner("halo-s", 0.7 + 0.5 * tramo(t, MORPH - 80, VIAJE_INICIO + 120));
 
-      // Fase 6: el viaje a la esquina. Las dos cajas se miden una sola vez, en
-      // el primer cuadro del tramo — ahi el aporte del viaje todavia es cero,
-      // asi que lo que se lee es exactamente el punto de partida.
+      // Crece durante el cruce y se asienta con un rebote corto.
+      const crece = 1 + 0.12 * easeOut(tramo(t, MORPH, GIRO_FIN));
+      let escala = crece + (1 - crece) * elastico(tramo(t, GIRO_FIN, GIRO_FIN + 420));
+
+      // El viaje a la esquina, en curva: X y Y con curvas distintas hacen que
+      // la pieza salga hacia el costado y suba al final, en vez de cortar en
+      // diagonal recta. Las dos cajas se miden una sola vez, en el primer
+      // cuadro del tramo (el aporte del viaje ahi todavia es cero).
       let viajeX = 0;
       let viajeY = 0;
-      if (t >= ASENTADO) {
-        destino ??= medirDestino();
+      if (t >= VIAJE_INICIO) {
+        destino ??= medirDestino(escala);
         if (destino) {
-          const p = easeInOut(tramo(t, ASENTADO, VIAJE));
-          viajeX = destino.dx * p;
-          viajeY = destino.dy * p;
-          escala *= 1 + (destino.escala - 1) * p;
+          const px = easeInOut(viajeP);
+          const py = Math.pow(easeInOut(viajeP), 1.6);
+          viajeX = destino.dx * px;
+          viajeY = destino.dy * py;
+          escala *= 1 + (destino.escala - 1) * easeInOut(viajeP);
         }
       }
 
@@ -302,13 +350,17 @@ export function Preloader() {
       poner("pieza-y", viajeY, "px");
       poner("escala", escala);
 
-      // Fase 7: el negro se va. El logo del header aparece justo al empezar,
-      // cuando la pieza que volo ya esta encima: el cambio no se ve.
-      if (t >= VIAJE && !logoRevelado) {
+      // El fondo se disuelve con la pieza todavia en el aire: el sitio aparece
+      // detras del viaje, no despues.
+      poner("fondo", 1 - easeInOut(tramo(t, FONDO_INICIO, VIAJE)));
+
+      // Aterrizaje: el logo real del header aparece justo cuando la pieza
+      // termina de calzar encima, y la pieza se cruza con el en un fundido.
+      if (t >= VIAJE - 60 && !logoRevelado) {
         logoRevelado = true;
         html.classList.remove(CLASE_CORRIENDO);
       }
-      poner("fondo", 1 - tramo(t, VIAJE, TOTAL));
+      poner("pieza-op", 1 - tramo(t, VIAJE + 20, TOTAL));
     }
 
     function terminar() {
@@ -428,28 +480,31 @@ export function Preloader() {
           className="fixed inset-0 z-[100] grid place-items-center bg-bg text-text"
         >
           <div ref={lienzoRef} data-pre-lienzo>
-            {/* REVOO: se escribe letra por letra y despues se va como grupo. */}
+            {/*
+              REVOO: cada letra sube desde abajo de su mascara y despues se
+              pliega dentro de la T. El plegado va en la caja (--pre-lN-*) y
+              la subida en el svg de adentro: son dos transform que no se pisan.
+            */}
             <div data-pre-revoo>
               {[1, 2, 3, 4, 5].map((i) => (
                 <span
                   key={i}
                   data-pre-letra
+                  data-pre-pliega
                   style={
                     {
                       ...caja(i),
                       "--pre-retardo": `${i * RETARDO_LETRA}ms`,
+                      "--pre-x": `var(--pre-l${i}-x)`,
+                      "--pre-op": `var(--pre-l${i}-op)`,
+                      "--pre-s": `var(--pre-l${i}-s)`,
+                      "--pre-blur": `var(--pre-l${i}-blur)`,
                     } as unknown as React.CSSProperties
                   }
                 >
                   <Logotipo desde={i} hasta={i} className="h-full w-auto" />
                 </span>
               ))}
-
-              {/* El cursor, apenas a la derecha de la ultima letra. */}
-              <span
-                data-pre-cursor
-                style={{ left: `${((LETRAS[5][1] + 14) / LOGOTIPO.w) * 100}%` }}
-              />
             </div>
 
             {/*
@@ -457,6 +512,9 @@ export function Preloader() {
               la caja que gira, se asienta y despues vuela a la esquina.
             */}
             <div data-pre-pieza style={caja(0)}>
+              {/* El destello azul detras del cruce. */}
+              <span data-pre-halo />
+
               <span
                 data-pre-letra
                 style={
@@ -469,6 +527,20 @@ export function Preloader() {
               >
                 <Logotipo desde={0} hasta={0} data-pre-t className="h-full w-auto" />
               </span>
+
+              {/* El anillo que se arma mientras gira, entre la T y el isotipo. */}
+              <svg data-pre-anillo viewBox="0 0 100 100" aria-hidden="true">
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="43"
+                  pathLength={1}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                />
+              </svg>
 
               <Isotipo ref={isoRef} data-pre-iso />
             </div>

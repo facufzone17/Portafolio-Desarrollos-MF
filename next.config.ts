@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
       // Vidriera y Piloto siguen en /turnos/vidriera y /turnos/piloto hasta que se definan los planes.
       { source: "/turnos", destination: TURNOS, permanent: true },
       { source: "/turnos/agenda", destination: TURNOS, permanent: true },
+      // La ficha lleva el rubro, no el nombre del cliente: links viejos a la de Duo.
+      {
+        source: "/proyectos/duo-administracion",
+        destination: "/proyectos/administracion-consorcios",
+        permanent: true,
+      },
     ];
   },
 };

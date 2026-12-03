@@ -21,7 +21,7 @@ import { spawn } from "node:child_process";
 const BASE = process.argv[2] || "http://localhost:3000";
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const PUERTO = 9200 + Math.floor(Math.random() * 300);
-const SLUGS = ["duo-administracion", "tienda-mates", "distribuidora", "inmobiliaria"];
+const SLUGS = ["administracion-consorcios", "tienda-mates", "distribuidora", "inmobiliaria"];
 
 const chrome = spawn(CHROME, [
   "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-sandbox",

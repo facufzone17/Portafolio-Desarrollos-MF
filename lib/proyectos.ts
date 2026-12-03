@@ -1,7 +1,9 @@
 import type { StaticImageData } from "next/image";
 
-import duoMiniatura from "@/assets/proyectos/duo-miniatura.webp";
-import duoPoster from "@/assets/proyectos/duo-poster.webp";
+import aberturasMiniatura from "@/assets/proyectos/aberturas-miniatura.webp";
+import aberturasPoster from "@/assets/proyectos/aberturas-poster.webp";
+import consorciosMiniatura from "@/assets/proyectos/consorcios-miniatura.webp";
+import consorciosPoster from "@/assets/proyectos/consorcios-poster.webp";
 import tiendaMatesMiniatura from "@/assets/proyectos/tienda-mates-miniatura.webp";
 import tiendaMatesPoster from "@/assets/proyectos/tienda-mates-poster.webp";
 import distribuidoraMiniatura from "@/assets/proyectos/distribuidora-miniatura.webp";
@@ -35,7 +37,7 @@ export type Categoria =
 
 export type Proyecto = {
   slug: string;
-  /** Nombre del negocio. Va arriba en la tarjeta. */
+  /** El rubro, no el nombre del cliente. Va en la tarjeta y encabeza la ficha. */
   nombre: string;
   /** El rubro, en palabras del cliente. Encabeza la ficha. */
   rubro: string;
@@ -89,31 +91,30 @@ export type Proyecto = {
 
 export const proyectos: Proyecto[] = [
   {
-    slug: "inmobiliaria",
-    nombre: "Inmobiliaria",
-    rubro: "Inmobiliaria de barrio en Villa Devoto",
-    categorias: ["Sitio web", "Panel admin"],
+    slug: "aberturas-cerramientos",
+    nombre: "Aberturas y cerramientos",
+    rubro: "Persianas, ventanas y mamparas a medida",
+    categorias: ["Sitio web"],
     resumen:
-      "Una inmobiliaria con cartera repartida por toda la Capital, que hasta ahora dependía de los portales para que la encontraran y de una llamada para contar cada propiedad.",
+      "Un taller que cambia persianas y ventanas sin obra, y que tenía que explicar en cada consulta cómo queda el trabajo y cuánto sale.",
     detalle: [
-      "Buscador en la portada por operación, tipo de propiedad y barrio: el que llega sabiendo lo que busca entra directo al resultado.",
-      "Cartera completa con filtros de operación, tipo, zona, precio y ambientes, y el conteo de resultados siempre a la vista.",
-      "Ficha de cada propiedad con fotos, ambientes y metros, descripción, servicios del edificio, ubicación en el mapa y propiedades similares al pie.",
-      "Consulta por WhatsApp desde la ficha, con la propiedad ya mencionada en el mensaje.",
-      "Página de tasación con el paso a paso y un formulario que arma el mensaje de WhatsApp completo: el dueño lo revisa y lo manda.",
-      "Panel propio con login para administrar la cartera y ver las métricas del sitio.",
+      "Portada con la promesa del negocio en una línea: aberturas nuevas sin romper la pared.",
+      "Los seis productos (persianas, ventanas, motorización, roller, cajón exterior y mamparas), cada uno con su explicación.",
+      "Visualizador 3D: el cliente elige producto, color y material, abre y cierra la persiana y la mira de día y de noche.",
+      "Comparación antes y después de un recambio real, y el paso a paso de la consulta a la colocación.",
+      "Preguntas frecuentes y un formulario de presupuesto que arma el mensaje de WhatsApp con producto, medidas y barrio.",
     ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    url: "https://dakar-propiedades.vercel.app",
-    imagen: inmobiliariaMiniatura,
-    proporcion: "lg:aspect-[16/9]",
+    stack: ["Vite", "Three.js", "GSAP", "Lenis"],
+    url: "https://abermentos.vercel.app",
+    imagen: aberturasMiniatura,
+    proporcion: "lg:aspect-[16/10]",
     ubicacion: "lg:col-start-1 lg:col-span-7 lg:row-start-1",
-    pista: { alto: "h-[46vh]", aspecto: "aspect-[8/5]", carril: "self-center -translate-y-[6vh]" },
+    pista: { alto: "h-[50vh]", aspecto: "aspect-[16/10]", carril: "self-center -translate-y-[5vh]" },
     sizes: "(max-width: 1024px) 100vw, (max-width: 1440px) 60vw, 820px",
-    poster: inmobiliariaPoster,
-    // La cartera, la direccion, el telefono y la resena son del negocio real:
-    // no son datos de ejemplo. Lo unico de relleno es el numero de WhatsApp.
-    esDemo: false,
+    poster: aberturasPoster,
+    // Maqueta de diseño para mostrar el servicio: el nombre, el telefono y
+    // las cifras son de ejemplo (el pie del sitio lo aclara).
+    esDemo: true,
   },
   {
     slug: "restaurante",
@@ -135,7 +136,7 @@ export const proyectos: Proyecto[] = [
     imagen: restauranteMiniatura,
     proporcion: "lg:aspect-[16/10]",
     ubicacion: "lg:col-start-8 lg:col-span-5 lg:row-start-1 lg:mt-[16vh]",
-    pista: { alto: "h-[44vh]", aspecto: "aspect-[16/10]", carril: "self-center translate-y-[9vh]" },
+    pista: { alto: "h-[42vh]", aspecto: "aspect-[16/10]", carril: "self-center translate-y-[9vh]" },
     sizes: "(max-width: 1024px) 100vw, (max-width: 1440px) 42vw, 600px",
     poster: restaurantePoster,
     // Demo para mostrar el servicio: nombre, dirección y mail son de ejemplo
@@ -143,8 +144,8 @@ export const proyectos: Proyecto[] = [
     esDemo: true,
   },
   {
-    slug: "duo-administracion",
-    nombre: "Duo Administración",
+    slug: "administracion-consorcios",
+    nombre: "Administración de consorcios",
     rubro: "Administradora de consorcios",
     categorias: ["Sitio web"],
     resumen:
@@ -161,40 +162,13 @@ export const proyectos: Proyecto[] = [
     // conexion y el iframe queda en blanco. Se apunta a la URL de Vercel, que
     // es la de produccion y se puede embeber. Volver al dominio cuando ande.
     url: "https://www.duoadministracion.com.ar",
-    imagen: duoMiniatura,
-    proporcion: "lg:aspect-[4/5]",
+    imagen: consorciosMiniatura,
+    proporcion: "lg:aspect-[16/10]",
     ubicacion: "lg:col-start-2 lg:col-span-5 lg:row-start-2 lg:mt-[12vh]",
-    pista: { alto: "h-[62vh]", aspecto: "aspect-[4/5]", carril: "self-center" },
+    pista: { alto: "h-[46vh]", aspecto: "aspect-[16/10]", carril: "self-center -translate-y-[2vh]" },
     sizes: "(max-width: 1024px) 100vw, (max-width: 1440px) 42vw, 600px",
-    poster: duoPoster,
+    poster: consorciosPoster,
     esDemo: false,
-  },
-  {
-    slug: "tienda-mates",
-    nombre: "Tienda de mates",
-    rubro: "Tienda de mates y accesorios",
-    categorias: ["Tienda", "Panel admin"],
-    resumen:
-      "Una tienda que hoy vende por Instagram y catálogo de WhatsApp: sin cobro automático, sin stock real y con cada consulta de precio respondida a mano.",
-    detalle: [
-      "Catálogo con variantes: la forma del mate por un lado y el material y color por otro, con stock por combinación.",
-      "Ficha de producto con inscripción personalizada antes de agregar al carrito, para el mate de regalo.",
-      "Carrito con cupones, y checkout con Mercado Pago Checkout Pro.",
-      "Panel de administración: alta y edición de productos, fotos, precios y stock, todo pensado para cargarse desde el celular.",
-      "Seguimiento del pedido sin necesidad de crear una cuenta.",
-    ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Mercado Pago"],
-    url: "https://tienda-mates-facufzone17s-projects.vercel.app/",
-    imagen: tiendaMatesMiniatura,
-    proporcion: "lg:aspect-[16/9]",
-    ubicacion: "lg:col-start-8 lg:col-span-5 lg:row-start-2 lg:mt-[34vh]",
-    pista: { alto: "h-[40vh]", aspecto: "aspect-[16/9]", carril: "self-center translate-y-[6vh]" },
-    sizes: "(max-width: 1024px) 100vw, (max-width: 1440px) 42vw, 600px",
-    poster: tiendaMatesPoster,
-    // Demo para pitchear el servicio: productos, precios y fotos son de
-    // ejemplo (README.md y PRODUCT.md del repo). No hay cliente cerrado
-    // todavía, asi que se marca — nunca un negocio de ejemplo sin avisar.
-    esDemo: true,
   },
   {
     slug: "distribuidora",
@@ -215,14 +189,68 @@ export const proyectos: Proyecto[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
     url: "https://don-antonio-distribuidora-demo.vercel.app",
     imagen: distribuidoraMiniatura,
-    proporcion: "lg:aspect-[3/1]",
-    ubicacion: "lg:col-start-2 lg:col-span-11 lg:row-start-3 lg:mt-[14vh]",
-    pista: { alto: "h-[48vh]", aspecto: "aspect-[3/2]", carril: "self-start mt-[3vh]" },
-    sizes: "(max-width: 1024px) 100vw, (max-width: 1440px) 90vw, 1280px",
+    proporcion: "lg:aspect-[16/10]",
+    ubicacion: "lg:col-start-7 lg:col-span-6 lg:row-start-2 lg:mt-[28vh]",
+    pista: { alto: "h-[40vh]", aspecto: "aspect-[16/10]", carril: "self-center translate-y-[7vh]" },
+    sizes: "(max-width: 1024px) 100vw, (max-width: 1440px) 50vw, 700px",
     poster: distribuidoraPoster,
     // Demo para mostrar el servicio: el nombre del negocio, la direccion, los
     // telefonos y las resenas son de ejemplo (el propio sitio lo avisa en una
     // barra arriba). El catalogo si es de un surtido real de distribuidora.
+    esDemo: true,
+  },
+  {
+    slug: "inmobiliaria",
+    nombre: "Inmobiliaria",
+    rubro: "Inmobiliaria de barrio en Villa Devoto",
+    categorias: ["Sitio web", "Panel admin"],
+    resumen:
+      "Una inmobiliaria con cartera repartida por toda la Capital, que hasta ahora dependía de los portales para que la encontraran y de una llamada para contar cada propiedad.",
+    detalle: [
+      "Buscador en la portada por operación, tipo de propiedad y barrio: el que llega sabiendo lo que busca entra directo al resultado.",
+      "Cartera completa con filtros de operación, tipo, zona, precio y ambientes, y el conteo de resultados siempre a la vista.",
+      "Ficha de cada propiedad con fotos, ambientes y metros, descripción, servicios del edificio, ubicación en el mapa y propiedades similares al pie.",
+      "Consulta por WhatsApp desde la ficha, con la propiedad ya mencionada en el mensaje.",
+      "Página de tasación con el paso a paso y un formulario que arma el mensaje de WhatsApp completo: el dueño lo revisa y lo manda.",
+      "Panel propio con login para administrar la cartera y ver las métricas del sitio.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    url: "https://dakar-propiedades.vercel.app",
+    imagen: inmobiliariaMiniatura,
+    proporcion: "lg:aspect-[16/10]",
+    ubicacion: "lg:col-start-1 lg:col-span-7 lg:row-start-3 lg:mt-[14vh]",
+    pista: { alto: "h-[48vh]", aspecto: "aspect-[16/10]", carril: "self-center -translate-y-[6vh]" },
+    sizes: "(max-width: 1024px) 100vw, (max-width: 1440px) 60vw, 820px",
+    poster: inmobiliariaPoster,
+    // La cartera, la direccion, el telefono y la resena son del negocio real:
+    // no son datos de ejemplo. Lo unico de relleno es el numero de WhatsApp.
+    esDemo: false,
+  },
+  {
+    slug: "tienda-mates",
+    nombre: "Tienda de mates",
+    rubro: "Tienda de mates y accesorios",
+    categorias: ["Tienda", "Panel admin"],
+    resumen:
+      "Una tienda que hoy vende por Instagram y catálogo de WhatsApp: sin cobro automático, sin stock real y con cada consulta de precio respondida a mano.",
+    detalle: [
+      "Catálogo con variantes: la forma del mate por un lado y el material y color por otro, con stock por combinación.",
+      "Ficha de producto con inscripción personalizada antes de agregar al carrito, para el mate de regalo.",
+      "Carrito con cupones, y checkout con Mercado Pago Checkout Pro.",
+      "Panel de administración: alta y edición de productos, fotos, precios y stock, todo pensado para cargarse desde el celular.",
+      "Seguimiento del pedido sin necesidad de crear una cuenta.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Mercado Pago"],
+    url: "https://tienda-mates-facufzone17s-projects.vercel.app/",
+    imagen: tiendaMatesMiniatura,
+    proporcion: "lg:aspect-[16/10]",
+    ubicacion: "lg:col-start-8 lg:col-span-5 lg:row-start-3 lg:mt-[30vh]",
+    pista: { alto: "h-[42vh]", aspecto: "aspect-[16/10]", carril: "self-center translate-y-[6vh]" },
+    sizes: "(max-width: 1024px) 100vw, (max-width: 1440px) 42vw, 600px",
+    poster: tiendaMatesPoster,
+    // Demo para pitchear el servicio: productos, precios y fotos son de
+    // ejemplo (README.md y PRODUCT.md del repo). No hay cliente cerrado
+    // todavía, asi que se marca — nunca un negocio de ejemplo sin avisar.
     esDemo: true,
   },
 ];

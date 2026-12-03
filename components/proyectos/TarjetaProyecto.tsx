@@ -16,17 +16,16 @@ import type { Proyecto } from "@/lib/proyectos";
  * claro del sitio. Las capturas son claras, asi que sin velo el nombre no se
  * leeria.
  *
- * La proporcion no es fija: cada proyecto trae la suya (vertical, apaisada o
- * panoramica) para armar la vitrina asimetrica. En mobile todas van 4/3, que
- * es la proporcion de las capturas: apilar una panoramica de 3/1 en 390px la
- * dejaria en una tira ilegible.
+ * Todas las portadas son el hero de cada web capturado a 1440x900, asi que
+ * van todas apaisadas en 16/10: un recorte vertical o panoramico cortaba el
+ * hero y dejaba fuera justo lo que lo hace reconocible.
  *
  * El `scale` del hover tambien tapa el halo que deja el recorte al mover la
  * imagen: agrandarla un 4% empuja el borde fuera del `overflow-hidden`.
  */
 export function TarjetaProyecto({
   proyecto,
-  forma = `aspect-[4/3] ${proyecto.proporcion}`,
+  forma = `aspect-[16/10] ${proyecto.proporcion}`,
   sizes = proyecto.sizes,
 }: {
   proyecto: Proyecto;

@@ -74,9 +74,9 @@ const tarjetas: Tarjeta[] = [
     boton: "Hablemos por WhatsApp",
     href: whatsappUrl(mensajes.desdeBio),
     externo: true,
-    // Provisoria: el logo de Trevoo sobre negro. Va a ir una foto de Facundo
-    // y Mateo, en 16:9 como las otras.
-    imagen: "/links/hablemos.svg",
+    // Facundo y Mateo: con quien vas a hablar. Recorte 16:9 de la misma foto
+    // de Quienes somos.
+    imagen: "/links/nosotros.webp",
     whatsapp: true,
   },
   {

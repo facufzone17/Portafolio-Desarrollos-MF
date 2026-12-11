@@ -113,7 +113,7 @@ export const carruseles: readonly Carrusel[] = [
         cita: "Necesitaba que la encontraran, y que el consorcista entendiera cómo trabaja antes de llamar.",
         tiene:
           "Seis secciones en una página, mapa de los barrios donde administran y WhatsApp directo con cada administradora, con el mensaje ya escrito.",
-        ...delProyecto("duo-administracion"),
+        ...delProyecto("administracion-consorcios"),
       },
       {
         tipo: "proyecto",
@@ -133,7 +133,8 @@ export const carruseles: readonly Carrusel[] = [
         cita: "Vende por unidad lo que el resto vende por cajón: cientos de artículos con precio propio, respondidos uno por uno.",
         tiene:
           "19 categorías con buscador, ofertas a la vista y el pedido guardado en el navegador. Checkout en tres pasos, cerrado por WhatsApp.",
-        ...delProyecto("distribuidora"),
+        // La distribuidora ya no esta en la vitrina (la reemplazo la tienda de
+        // streetwear): la placa usa su propia captura en vez de la del proyecto.
         // La portada de la demo es un banner vacío ("Banner 1"); para la placa
         // sirve el catálogo con productos y precios reales
         // (scripts/captura-poster.mjs sobre /).
@@ -176,7 +177,7 @@ export const carruseles: readonly Carrusel[] = [
         nombre: "Sitio web",
         promesa:
           "Que quien entre entienda qué hacés en segundos y dé el paso de escribirte. Claridad, velocidad y un diseño que trabaja.",
-        ...delProyecto("duo-administracion"),
+        ...delProyecto("administracion-consorcios"),
       },
       {
         tipo: "servicio",

@@ -73,12 +73,6 @@ export default async function FichaProyecto({
                 </li>
               ))}
             </ul>
-
-            {proyecto.esDemo && (
-              <p className="text-sm text-text-muted">
-                Los datos de esta demo son de ejemplo.
-              </p>
-            )}
           </header>
 
           <div className="mt-12">

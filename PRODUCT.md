@@ -60,8 +60,8 @@ Cuatro proyectos, con demo visitable y ficha propia:
 
 - **Duo Administración** (`duo-administracion`) — administradora de consorcios
   de CABA. Cliente real, datos reales.
-- **Inmobiliaria** (`inmobiliaria`) — inmobiliaria de Villa Devoto. La cartera,
-  la dirección y la reseña son del negocio real; solo el WhatsApp es de relleno.
+- **Inmobiliaria** (`inmobiliaria`) — MD Propiedades, asesora inmobiliaria de
+  Zona Sur y CABA. Marcada como demo: el WhatsApp y el mail son de relleno.
 - **Tienda de mates** (`tienda-mates`) — demo. Productos, precios y fotos de
   ejemplo, y el sitio lo avisa.
 - **Tienda de streetwear** (`tienda-streetwear`) — demo. Marca, precios y

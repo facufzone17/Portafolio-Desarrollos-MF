@@ -201,29 +201,28 @@ export const proyectos: Proyecto[] = [
   {
     slug: "inmobiliaria",
     nombre: "Inmobiliaria",
-    rubro: "Inmobiliaria de barrio en Villa Devoto",
-    categorias: ["Sitio web", "Panel admin"],
+    rubro: "Asesora inmobiliaria en Zona Sur y CABA",
+    categorias: ["Sitio web"],
     resumen:
-      "Una inmobiliaria con cartera repartida por toda la Capital, que hasta ahora dependía de los portales para que la encontraran y de una llamada para contar cada propiedad.",
+      "Una asesora inmobiliaria que trabaja sola, de la tasación a la escritura, y que necesitaba que se notara que del otro lado hay una persona y no una oficina.",
     detalle: [
-      "Buscador en la portada por operación, tipo de propiedad y barrio: el que llega sabiendo lo que busca entra directo al resultado.",
-      "Cartera completa con filtros de operación, tipo, zona, precio y ambientes, y el conteo de resultados siempre a la vista.",
-      "Ficha de cada propiedad con fotos, ambientes y metros, descripción, servicios del edificio, ubicación en el mapa y propiedades similares al pie.",
-      "Consulta por WhatsApp desde la ficha, con la propiedad ya mencionada en el mensaje.",
-      "Página de tasación con el paso a paso y un formulario que arma el mensaje de WhatsApp completo: el dueño lo revisa y lo manda.",
-      "Panel propio con login para administrar la cartera y ver las métricas del sitio.",
+      "Portada con la promesa en una línea, «te acompaño hasta la escritura», y dos caminos: tasar una propiedad o buscar una.",
+      "Seis servicios (venta, alquiler, tasación sin cargo, informes de dominio, gestiones notariales y seguros), cada uno con su consulta por WhatsApp ya escrita.",
+      "Tasación en cuatro pasos: qué quiere hacer el dueño con la propiedad, de qué tipo es y el resto de los datos, sin compromiso.",
+      "«Busco propiedad»: el que busca carga operación, tipo, zona y presupuesto, y la asesora le avisa cuando aparece algo que encaja.",
+      "Sobre mí con las zonas donde trabaja, preguntas frecuentes y un formulario de contacto corto.",
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    url: "https://dakar-propiedades.vercel.app",
+    url: "https://md-propiedades.vercel.app",
     imagen: inmobiliariaMiniatura,
     proporcion: "lg:aspect-[16/10]",
     ubicacion: "lg:col-start-1 lg:col-span-7 lg:row-start-3 lg:mt-[14vh]",
     pista: { alto: "h-[48vh]", aspecto: "aspect-[16/10]", carril: "self-center -translate-y-[6vh]" },
     sizes: "(max-width: 1024px) 100vw, (max-width: 1440px) 60vw, 820px",
     poster: inmobiliariaPoster,
-    // La cartera, la direccion, el telefono y la resena son del negocio real:
-    // no son datos de ejemplo. Lo unico de relleno es el numero de WhatsApp.
-    esDemo: false,
+    // MD Propiedades. El WhatsApp (11 0000-0000) y el mail son de relleno, asi
+    // que se marca como demo hasta cargar los datos reales de la asesora.
+    esDemo: true,
   },
   {
     slug: "tienda-mates",

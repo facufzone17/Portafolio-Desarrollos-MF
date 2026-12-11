@@ -6,8 +6,8 @@ import consorciosMiniatura from "@/assets/proyectos/consorcios-miniatura.webp";
 import consorciosPoster from "@/assets/proyectos/consorcios-poster.webp";
 import tiendaMatesMiniatura from "@/assets/proyectos/tienda-mates-miniatura.webp";
 import tiendaMatesPoster from "@/assets/proyectos/tienda-mates-poster.webp";
-import distribuidoraMiniatura from "@/assets/proyectos/distribuidora-miniatura.webp";
-import distribuidoraPoster from "@/assets/proyectos/distribuidora-poster.webp";
+import streetwearMiniatura from "@/assets/proyectos/streetwear-miniatura.webp";
+import streetwearPoster from "@/assets/proyectos/streetwear-poster.webp";
 import inmobiliariaMiniatura from "@/assets/proyectos/inmobiliaria-miniatura.webp";
 import inmobiliariaPoster from "@/assets/proyectos/inmobiliaria-poster.webp";
 import restauranteMiniatura from "@/assets/proyectos/restaurante-miniatura.webp";
@@ -171,32 +171,31 @@ export const proyectos: Proyecto[] = [
     esDemo: false,
   },
   {
-    slug: "distribuidora",
-    nombre: "Distribuidora",
-    rubro: "Distribuidora de bebidas, comestibles y regalería",
+    slug: "tienda-streetwear",
+    nombre: "Tienda de streetwear",
+    rubro: "Reventa de sneakers y streetwear originales",
     categorias: ["Tienda", "Panel admin", "Automatización"],
     resumen:
-      "Una distribuidora que vende por unidad lo que el resto vende por cajón: cientos de artículos con precio propio, hoy respondidos uno por uno por WhatsApp.",
+      "Una reventa de sneakers donde cada par es único: precio por talle y condición, y hasta ahora cada venta se cerraba preguntando por Instagram y esperando el alias.",
     detalle: [
-      "Catálogo completo repartido en diecinueve categorías (de vinos y cervezas a snacks, aceites y regalería), con paginado, orden por precio o nombre y filtros de disponible y en oferta.",
-      "Buscador en el encabezado para llegar al producto escribiendo la marca, sin recorrer el menú.",
-      "Precios y ofertas visibles, con el porcentaje de descuento y el precio anterior tachado.",
-      "Pedido armado desde cualquier página con un botón, y guardado en el navegador: se puede cerrar y volver sin perderlo.",
-      "Checkout en tres pasos: cómo lo recibe (retiro en el local o envío con costo según la zona), cómo paga y cómo contactarlo. El pedido se cierra por WhatsApp.",
-      "Mínimo de envío a domicilio avisado en el carrito: cuánto le falta al cliente para llegar.",
-      "Panel de administración con acceso propio para cargar productos, precios y ofertas.",
+      "Portada de lanzamiento con el par destacado, cinta de anuncios en movimiento y los new drops al frente.",
+      "Catálogo con filtros por marca, modelo, talle y precio, y la foto del par junto al pasar el mouse por cada tarjeta.",
+      "Ficha de cada par con galería de ocho fotos, talles con su precio y su condición (deadstock, VNDS o usado), estado de la caja y guía de talles.",
+      "Precio de lista con Mercado Pago y el descuento por transferencia siempre a la vista, más cupones y ofertas con el precio anterior tachado.",
+      "Checkout en una página: el par se reserva al confirmar, se paga con Mercado Pago o por transferencia, y el comprador sigue su pedido paso a paso sin crear cuenta.",
+      "Panel de administración para cargar pares, talles, stock, fotos, promociones y banners, confirmar transferencias y ver ventas y ganancia.",
     ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
-    url: "https://don-antonio-distribuidora-demo.vercel.app",
-    imagen: distribuidoraMiniatura,
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Mercado Pago"],
+    url: "https://streetwear-demo.vercel.app",
+    imagen: streetwearMiniatura,
     proporcion: "lg:aspect-[16/10]",
     ubicacion: "lg:col-start-7 lg:col-span-6 lg:row-start-2 lg:mt-[28vh]",
     pista: { alto: "h-[40vh]", aspecto: "aspect-[16/10]", carril: "self-center translate-y-[7vh]" },
     sizes: "(max-width: 1024px) 100vw, (max-width: 1440px) 50vw, 700px",
-    poster: distribuidoraPoster,
-    // Demo para mostrar el servicio: el nombre del negocio, la direccion, los
-    // telefonos y las resenas son de ejemplo (el propio sitio lo avisa en una
-    // barra arriba). El catalogo si es de un surtido real de distribuidora.
+    poster: streetwearPoster,
+    // Demo para mostrar el servicio: marca, precios, cupón (DEMO10) y datos de
+    // contacto son de ejemplo, y el pie del sitio lo avisa. La demo embebida es
+    // la tienda; el panel de administración existe en el proyecto real.
     esDemo: true,
   },
   {

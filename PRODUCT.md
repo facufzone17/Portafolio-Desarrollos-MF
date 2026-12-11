@@ -64,8 +64,8 @@ Cuatro proyectos, con demo visitable y ficha propia:
   la dirección y la reseña son del negocio real; solo el WhatsApp es de relleno.
 - **Tienda de mates** (`tienda-mates`) — demo. Productos, precios y fotos de
   ejemplo, y el sitio lo avisa.
-- **Distribuidora** (`distribuidora`) — demo. Nombre, dirección y reseñas de
-  ejemplo; el catálogo sí es de un surtido real.
+- **Tienda de streetwear** (`tienda-streetwear`) — demo. Marca, precios y
+  contacto de ejemplo; el sitio lo avisa al pie.
 
 **Regla dura:** todo lo que es demo se marca como demo (`esDemo` en
 `lib/proyectos.ts`). Nunca se presenta un negocio de ejemplo como cliente.
